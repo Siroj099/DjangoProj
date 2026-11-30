@@ -2,8 +2,6 @@
 
 A Django web app where users post **tickets**, discuss them in **nested comment threads**, and find them through **live search** and **pagination**. Redis caching keeps the pages fast, and the whole stack runs in Docker.
 
-<!-- Add 1-2 screenshots here, e.g.: ![Main page](docs/main_page.png) -->
-
 ## Features
 
 - Create tickets (title, description, author) without a page reload (AJAX)
@@ -19,15 +17,13 @@ A Django web app where users post **tickets**, discuss them in **nested comment 
 
 ## Tech Stack
 
-| Layer | Tools |
-|---|---|
 | Backend | Python 3.10, Django 5.1, Django REST Framework (serializers) |
 | Database | PostgreSQL 15 |
-| Cache | Redis 7 (`django-redis`) |
-| Storage | AWS S3 / CloudFront, MinIO (via `boto3`) |
+| Cache | Redis (`django-redis`) |
+| Storage | MinIO |
 | Frontend | Django templates, vanilla JavaScript, Tailwind CSS |
 | Testing | pytest, pytest-django, factory_boy, Faker |
-| DevOps | Docker, Docker Compose, GitHub Actions |
+| DevOps | Docker, Docker Compose |
 
 ## Project Structure
 
@@ -42,15 +38,7 @@ DjangoProj/
 └── .github/workflows/  # Deploy pipeline
 ```
 
-## Data Model
-
-- **Author**: first name, last name
-- **Ticket**: title, description, date, author (FK)
-- **Comment**: text, date, author (FK), ticket (FK), optional parent comment (self FK) for replies
-
 ## Getting Started
-
-### Prerequisites
 
 - Docker and Docker Compose
 
@@ -90,8 +78,6 @@ AWS_CLOUDFRONT_DOMAIN_NAME=https://your-distribution.cloudfront.net
 AWS_CLOUDFRONT_KEY_ID=your_key_pair_id
 AWS_SECRET_CLOUDFRONT_KEY=/path/to/cloudfront_private_key.pem
 ```
-
-> **Note:** The main page generates signed image URLs on load, so the storage variables above must be set (the AWS and CloudFront values need real credentials and a private key file). Replace the placeholders with your own values.
 
 ### 3. Build and run
 
